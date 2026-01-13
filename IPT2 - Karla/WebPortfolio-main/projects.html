@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects - Karla Mariz Teraña</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ffffff, #f0f0f0);
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      animation: fadeIn 0.8s ease-in-out;
+    }
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+header h1 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #222;
+}
+
+/* Navigation */
+nav ul {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+nav a {
+  text-decoration: none;
+  color: #222;
+  font-weight: 400;
+  transition: color 0.3s ease, font-weight 0.3s ease;
+}
+
+nav a:hover,
+nav a.active {
+  color: #555;
+  font-weight: 600;
+}
+
+    .container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 60px 20px;
+      animation: slideUp 1.2s ease;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 30px;
+      color: #222;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 30px;
+      width: 100%;
+      max-width: 1100px;
+    }
+
+    .project-card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+    }
+
+    .project-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .project-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .project-info {
+      padding: 20px;
+    }
+
+    .project-info h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: #222;
+    }
+
+    .project-info p {
+      font-size: 0.95rem;
+      color: #555;
+      margin-bottom: 15px;
+    }
+
+    .project-info a {
+      text-decoration: none;
+      color:  #555;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .project-info a:hover {
+      color:  #555;
+    }
+
+    footer {
+      background: #f7f7f7;
+      text-align: center;
+      padding: 20px 0;
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+  <h1>Karla Mariz Teraña</h1>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="reflection.html" class="active">Reflection</a></li>
+    </ul>
+  </nav>
+</header>
+
+
+  <div class="container">
+    <h2>My Web Projects</h2>
+    <div class="projects">
+
+      <!-- Project 1 -->
+      <div class="project-card">
+        <img src="voting.jpg" alt="Voting System">
+        <div class="project-info">
+          <h3>OMSC - VoteSphere Election Portal</h3>
+          <p>A student election platform with secure login and vote tallying created for OMSC - Mamburao Campus.</p>
+          <p><strong>Role:</strong> Frontend & backend integration. <strong>Technologies:</strong> HTML, CSS, JavaScript, PHP, MySQL.</p>
+          <a href="#" target="_blank">View Project</a>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="project-card">
+        <img src="clounotes.avif" alt="CloudNotes System">
+        <div class="project-info">
+          <h3>CloudNotes</h3>
+          <p>A cloud-synced note-taking application with user authentication, markdown support, and cross-device syncing.</p>
+          <p><strong>Role:</strong> UI/UX Frontend Developer & Server‑Side Developer.   <strong>Technologies:</strong> Node.js, HTML, CSS, JavaScript, PHP, MySQL.</p>
+          <a href="#" target="_blank">View Project</a>
+        </div>
+      </div>
+
+      <!-- Project 3 -->
+      <div class="project-card">
+        <img src="bill.jpg" alt="OMECO Paying Bills System">
+        <div class="project-info">
+          <h3>OMECO E-Billing System</h3>
+          <p>An online billing portal prototype for OMECO customers to view bills, manage accounts, and submit simulated payments.</p>
+          <p><strong>Role:</strong> Developer. <strong>Technologies:</strong> PHP, MySQL, JavaScript</p>
+          <a href="#" target="_blank">View Project</a>
+        </div>
+      </div>
+
+      <!-- Project 4 -->
+      <div class="project-card">
+        <img src="https://cdn.pixabay.com/photo/2015/06/24/15/45/computer-820281_1280.jpg" alt="Lendible-RentEase">
+        <div class="project-info">
+          <h3>Lendible - RentEase</h3>
+          <p>A prototype lending platform to list and borrow items locally.</p>
+          <p><strong>Role:</strong> Frontend UI and prototype flows. <strong>Technologies:</strong> HTML, CSS, JavaScript, PHP (prototype).</p>
+          <a href="#" target="_blank">View Project</a>
+        </div>
+      </div>
+
+      <!-- Project 5 -->
+      <div class="project-card">
+        <img src="task.jpg" alt="Student Task Tracker">
+        <div class="project-info">
+          <h3>Student Task Tracker</h3>
+          <p>A task management interface for students to track assignments and deadlines.</p>
+          <p><strong>Role:</strong> UI and interactions. <strong>Technologies:</strong> HTML, CSS, JavaScript.</p>
+          <a href="#" target="_blank">View Project</a>
+        </div>
+      </div>
+
+      <!-- Project 6 -->
+      <div class="project-card">
+        <img src="restaurant.jpg" alt="Restaurant Reservation">
+        <div class="project-info">
+          <h3>Restaurant Reservation System</h3>
+          <p>A reservation manager prototype to create and view bookings.</p>
+          <p><strong>Role:</strong> Backend prototype and integration. <strong>Technologies:</strong> Java (prototype), HTML, CSS for the UI.</p>
+          <a href="#" target="_blank">View Project</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    © 2025 Karla Mariz Teraña. All Rights Reserved.
+  </footer>
+</body>
+</html>
+

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reflection - Karla Mariz Teraña</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* RESET */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f1efe9;
+      color: #222;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ================= NAV BAR ================= */
+    header {
+      width: 100%;
+      background: #fff;
+      color: #000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+       font-weight: 700;
+      font-size: 1.3rem;
+      letter-spacing: 0.5px;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #000;
+      font-weight: 400;
+      transition: 0.3s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #555;
+      font-weight: 600;
+    }
+
+    /* ================= NOTEBOOK ================= */
+    main {
+      display: flex;
+      justify-content: center;
+      padding: 40px 20px;
+      flex: 1;
+    }
+
+    .notebook {
+      width: 100%;
+      max-width: 960px;
+      background: #fffdf7;
+      position: relative;
+      padding: 40px 40px 60px 92px;
+      border-radius: 12px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+      overflow: hidden;
+
+      background-image:
+        linear-gradient(to bottom, transparent 0, transparent 29px, rgba(0,0,0,0.06) 30px),
+        linear-gradient(to right, transparent 0, transparent 86px, rgba(231,111,81,0.12) 87px);
+      background-size: 100% 30px, 100% 100%;
+    }
+
+    /* Spiral effect */
+    .notebook::before {
+      content: '';
+      position: absolute;
+      left: 28px;
+      top: 14px;
+      width: 12px;
+      height: calc(100% - 28px);
+      background: repeating-linear-gradient(
+        transparent,
+        transparent 22px,
+        rgba(0,0,0,0.06) 22px,
+        rgba(0,0,0,0.06) 24px
+      );
+      border-radius: 6px;
+    }
+
+    h2, h3 {
+      font-family: 'Patrick Hand', cursive;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .meta {
+      color: #666;
+      margin-bottom: 20px;
+    }
+
+    .note {
+      padding: 14px 18px;
+      margin-bottom: 14px;
+    }
+
+    .note h3 {
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+
+    .note p {
+      line-height: 1.6;
+      color: #333;
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      text-align: center;
+      padding: 18px 0;
+      color: #666;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 700px) {
+      .notebook {
+        padding-left: 72px;
+        padding-right: 24px;
+      }
+
+      header {
+        padding: 16px 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV BAR -->
+  <header>
+    <h1>Karla Mariz Teraña</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="skills.html">Skills</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="reflection.html" class="active">Reflection</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- NOTEBOOK CONTENT -->
+  <main>
+    <div class="notebook">
+
+
+   <h2>Reflection</h2>
+<div class="meta">
+  This section reflects my learning experience while building my portfolio and applying the skills I have developed as a third-year college student.
+</div>
+
+<article class="note">
+  <h3>a) What technologies did you use and why?</h3>
+  <p>
+    I used HTML, CSS, and JavaScript for the frontend to create the structure, design, and interactivity of the portfolio. 
+    For the backend, I used PHP and MySQL to understand how data can be processed and stored in a server environment. 
+    These technologies were chosen because they are commonly taught in our program and helped me strengthen my foundation in full-stack web development.
+  </p>
+</article>
+
+<article class="note">
+  <h3>b) Which parts of the portfolio were easiest for you?</h3>
+  <p>
+    The easiest part for me was building the page structure using semantic HTML and styling the layout with CSS. 
+    Since I already had experience with Flexbox and Grid, arranging sections and making the design responsive was manageable.
+    Creating consistent navigation across pages was also easy once the layout was finalized.
+  </p>
+</article>
+
+<article class="note">
+  <h3>c) Which parts were most challenging?</h3>
+  <p>
+    The most challenging part was connecting the frontend to backend logic, especially handling sessions, authentication, 
+    and validating user inputs. Debugging errors between PHP, JavaScript, and the database required patience and careful testing.
+    This part helped me better understand how frontend and backend systems communicate.
+  </p>
+</article>
+
+<article class="note">
+  <h3>d) What technologies are you most interested in learning?</h3>
+  <p>
+    I am very interested in learning modern JavaScript frameworks such as React or Vue to build more dynamic user interfaces.
+    I also want to explore Node.js for backend development and learn basic cloud deployment using platforms like Vercel or Heroku.
+    Additionally, I want to study Docker to improve my development workflow.
+  </p>
+</article>
+
+<article class="note">
+  <h3>e) What kind of applications do you want to build in the future?</h3>
+  <p>
+    I want to build applications that help students improve their own thinking and learning skills while minimizing the use of AI. 
+    These apps would focus on critical thinking, creativity, organization, and reflection rather than providing instant answers. 
+    The goal is to support students’ human intelligence and help them become more independent and thoughtful learners.
+  </p>
+</article>
+
+
+    </div>
+  </main>
+
+  <footer>
+    © 2026 Karla Mariz Teraña — Personal Notes
+  </footer>
+
+</body>
+</html>

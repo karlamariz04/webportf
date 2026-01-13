@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Karla Mariz Teraña | Front End Developer</title>
+
+  <!-- ✅ Font Awesome for visible social media icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0; 
+      padding: 0; 
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f9f9f5;
+      color: #222;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2rem 5%;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #222;
+      font-weight: 400;
+      transition: 0.3s;
+    }
+
+    nav a:hover, nav a.active {
+      color: #555;
+      font-weight: 600;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5% 8%;
+      gap: 2rem;
+    }
+
+    .hero {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5% 8%;
+    }
+
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 1.2rem;
+      font-size: 1.4rem;
+      margin-top: 1.5rem;
+    }
+
+    .socials a {
+      color: #222;
+      transition: 0.3s;
+    }
+
+    .socials a:hover {
+      color: #555;
+      transform: translateY(-3px);
+    }
+
+    .intro {
+      max-width: 550px;
+    }
+
+    .intro h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .intro .highlight {
+      color: #111;
+    }
+
+    .intro h3 {
+      font-size: 1.2rem;
+      font-weight: 500;
+      margin-bottom: 1rem;
+      position: relative;
+    }
+
+    .intro h3::before {
+      content: "";
+      position: absolute;
+      left: -60px;
+      top: 50%;
+      width: 50px;
+      height: 2px;
+      background: #222;
+      transform: translateY(-50%);
+    }
+
+    .intro p {
+      line-height: 1.6;
+      margin-bottom: 2rem;
+      color: #555;
+    }
+
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 1.5rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 500;
+      border: 1px solid #222;
+      transition: 0.3s;
+      color: #fff;
+      background: #111;
+    }
+
+    .btn:hover {
+      opacity: 0.8;
+      transform: translateY(-3px);
+    }
+
+    .photo img {
+      width: 460px;
+      border-radius: 40% 60% 50% 50% / 50% 40% 60% 50%;
+      filter: grayscale(100%);
+      transition: 0.5s ease;
+    }
+
+    .photo img:hover {
+      filter: grayscale(0%);
+      transform: scale(1.05);
+    }
+ 
+    footer {
+      background: #f7f7f7;
+      text-align: center;
+      padding: 20px 0;
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    /* 👋 Wave animation */
+    @keyframes waveAnim {
+      0%, 60%, 100% { transform: rotate(0deg); }
+      30% { transform: rotate(20deg); }
+    }
+
+    /* Popup styles */
+    .popup {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .popup-content {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 12px;
+      text-align: center;
+      width: 300px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: #ddd;
+      border-radius: 5px;
+      overflow: hidden;
+      margin-top: 15px;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: #111;
+      transition: width 3s linear;
+    }
+
+    .checkmark {
+      font-size: 50px;
+      color: #111;
+      margin-bottom: 10px;
+    }
+
+    .complete-message {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #222;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        gap: 2rem;
+      }
+      .intro h3::before {
+        display: none;
+      }
+      .socials {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo">Karla Mariz Teraña</div>
+    <nav>
+      <ul>
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="skills.html">Skills</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="reflection.html">Reflection</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="hero">
+    <div class="intro">
+      <h1>Hello — I'm <span class="highlight">Karla Mariz</span><span class="wave">👋</span></h1>
+      <h3>Student Web Developer </h3>
+      <p>I build and learn web applications focusing on clean UI, responsive design, and practical backend integration. This portfolio shows what I currently know, the technologies I prefer, and what I aim to learn next.</p>
+      <div class="buttons">
+        <a href="#" class="btn" id="downloadBtn">Download CV <i class="fas fa-external-link-alt"></i></a>
+        <div class="socials">
+          <a href="https://www.facebook.com/share/1EmC2BtrRQ/?mibextid=wwXIfr" target="_blank"><i class="fab fa-facebook"></i></a>
+          <a href="https://www.instagram.com/sle3py_em?igsh=MWE5aW9mMWd0dWF2bQ%3D%3D&utm_source=qr" target="_blank"><i class="fab fa-instagram"></i></a>
+          <a href="https://linkedin.com/" target="_blank"><i class="fab fa-linkedin"></i></a>
+          <a href="https://github.com/" target="_blank"><i class="fab fa-github"></i></a>
+        </div>
+      </div>
+
+      <div style="margin-top:1.4rem; color:#444;">
+        <strong>Interests & Goals</strong>
+        <ul style="margin-top:0.5rem; line-height:1.6;">
+          <li>Biggest accomplishment: Built and deployed a working student voting system for a class project.</li>
+          <li>Primary interest: Web applications (frontend & backend integration).</li>
+          <li>Goal: Improve backend skills and learn modern JS frameworks and cloud deployment.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="photo">
+      <img src="pic.jpg" alt="Karla Mariz Teraña">
+    </div>
+  </main>
+
+  <!-- About removed per request -->
+
+  <footer>
+    © 2025 Karla Mariz Teraña. All Rights Reserved.
+  </footer>
+
+  <!-- Popup Structure -->
+  <div class="popup" id="popup">
+    <div class="popup-content" id="popupContent">
+      <p>Downloading CV...</p>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const wave = document.querySelector(".wave");
+      if (wave) {
+        wave.style.display = "inline-block";
+        wave.style.animation = "waveAnim 1.8s infinite ease-in-out";
+      }
+    });
+
+    const downloadBtn = document.getElementById("downloadBtn");
+    const popup = document.getElementById("popup");
+    const popupContent = document.getElementById("popupContent");
+    const progressFill = document.getElementById("progressFill");
+
+    downloadBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      popup.style.display = "flex";
+      progressFill.style.width = "0%";
+      popupContent.innerHTML = `
+        <p>Downloading CV...</p>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      `;
+      const fill = popupContent.querySelector("#progressFill");
+      setTimeout(() => { fill.style.width = "100%"; }, 100);
+      setTimeout(() => {
+        popupContent.innerHTML = `
+          <i class="fas fa-check-circle checkmark"></i>
+          <p class="complete-message">Download Complete</p>
+        `;
+        setTimeout(() => { popup.style.display = "none"; }, 1500);
+      }, 3000);
+    });
+  </script>
+</body>
+</html>

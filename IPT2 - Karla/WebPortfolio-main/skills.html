@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skills | Karla Mariz Teraña</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f9f9f5;
+      color: #222;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2rem 5%;
+      animation: fadeIn 1.2s ease-in-out;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.3rem;
+      letter-spacing: 0.5px;
+    }
+
+    nav ul { display: flex; gap: 2rem; list-style: none; }
+    nav a {
+      text-decoration: none; color: #222;
+      font-weight: 400; transition: 0.3s;
+    }
+    nav a:hover, nav a.active { color: #555; font-weight: 600; }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5% 8%;
+      gap: 2rem;
+    }
+
+    section {
+      padding: 5% 8%;
+      animation: slideUp 1s ease-out;
+      position: relative;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      text-align: center;
+      margin-bottom: 0.8rem;
+      font-weight: 700;
+    }
+
+    p.subtitle {
+      text-align: center;
+      color: #555;
+      font-size: 1rem;
+      margin-bottom: 3rem;
+      line-height: 1.7;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* My Tech Stack */
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 2rem;
+      text-align: center;
+    }
+
+    .tech-card {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      padding: 2rem 1rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    }
+
+    .tech-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.664);
+    }
+
+    .tech-card img {
+      width: 60px;
+      height: 60px;
+      object-fit: contain;
+      margin-bottom: 1rem;
+      transition: transform 0.4s ease;
+    }
+
+    /* FontAwesome icons for visual appeal */
+    .tech-card i {
+      font-size: 48px;
+      margin-bottom: 0.6rem;
+      color: #e76f51;
+      transition: transform 0.3s ease, color 0.3s ease;
+    }
+
+    /* Image icons for programming languages */
+    .tech-icon {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      margin-bottom: 0.6rem;
+      display: inline-block;
+    }
+
+    .tech-card:hover img {
+      transform: scale(1.1);
+    }
+
+    .tech-card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    /* 🌈 What I Can Do background layout */
+    section:nth-of-type(2) {
+      background: linear-gradient(135deg, rgba(255,235,238,0.7), rgba(230,245,255,0.7));
+      position: relative;
+      overflow: hidden;
+    }
+
+    section:nth-of-type(2)::before {
+      content: "";
+      position: absolute;
+      top: -100px;
+      left: -100px;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(255, 182, 193, 0.3), transparent 60%);
+      animation: floatBg 6s ease-in-out infinite alternate;
+    }
+
+    section:nth-of-type(2)::after {
+      content: "";
+      position: absolute;
+      bottom: -120px;
+      right: -120px;
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(173, 216, 230, 0.3), transparent 60%);
+      animation: floatBg 7s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes floatBg {
+      from { transform: translateY(0) scale(1); }
+      to { transform: translateY(20px) scale(1.05); }
+    }
+
+    /* What I Can Do cards */
+    .skills-grid {
+      margin-top: 3rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .skill-card {
+      background: #fff;
+      border: 1px solid #756e6e;
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeSlide 1s forwards;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 8px 18px rgba(221, 43, 43, 0.708);
+    }
+
+    .skill-card i {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: #760c0c;
+    }
+
+    .skill-card h3 {
+      margin-bottom: 0.5rem;
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .skill-card p {
+      color: #080808;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    @keyframes fadeSlide {
+      0% { opacity: 0; transform: translateY(40px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    footer {
+      background: #f7f7f7;
+      text-align: center;
+      padding: 20px 0;
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header>
+    <div class="logo">Karla Mariz Teraña</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="skills.html" class="active">Skills</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="reflection.html">Reflection</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Programming Languages & Tools -->
+  <section>
+    <h1>Skills Overview</h1>
+    <p class="subtitle">Current technical skill level and the tools I use most often.</p>
+
+    <h2 style="text-align:center; margin-top:1.2rem;"><i class="fas fa-code" style="color:#e76f51;margin-right:8px;"></i>Programming Languages</h2>
+    <div class="tech-grid" style="margin-top:1rem;">
+      <div class="tech-card">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5" class="tech-icon">
+        <h3>HTML5</h3>
+        <p>Structure web pages with semantic elements and basic accessibility.</p>
+      </div>
+      <div class="tech-card">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3" class="tech-icon">
+        <h3>CSS3</h3>
+        <p>Style responsive layouts using Flexbox and Grid.</p>
+      </div>
+      <div class="tech-card">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" class="tech-icon">
+        <h3>JavaScript (ES6+)</h3>
+        <p>Add interactivity, handle async logic, and manipulate the DOM.</p>
+      </div>
+      <div class="tech-card">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" alt="PHP" class="tech-icon">
+        <h3>PHP / Server-side</h3>
+        <p>Process forms, manage sessions, and build simple server endpoints.</p>
+      </div>
+      <div class="tech-card">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL" class="tech-icon">
+        <h3>SQL (MySQL)</h3>
+        <p>Store and query relational data; basic schema and joins.</p>
+      </div>
+    </div>
+
+    <h2 style="text-align:center; margin-top:2rem;"><i class="fas fa-cubes" style="color:#e76f51;margin-right:8px;"></i>Tools, frameworks, or platforms used</h2>
+    <div class="tech-grid" style="margin-top:1rem;">
+      <div class="tech-card">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git" class="tech-icon">
+        <h3>Git & GitHub</h3>
+        <p>Version control: branching, commits, and PR workflows.</p>
+      </div>
+      <div class="tech-card">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-plain.svg" alt="Bootstrap" class="tech-icon">
+        <h3>Bootstrap / UI Tooling</h3>
+        <p>Component-driven UI and responsive utilities for quick prototypes.</p>
+      </div>
+      <div class="tech-card">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/chrome/chrome-original.svg" alt="Browser DevTools" class="tech-icon">
+        <h3>Browser DevTools</h3>
+        <p>Inspect DOM, debug JS, and profile performance.</p>
+      </div>
+      <div class="tech-card">
+        <div style="display:flex;gap:8px;align-items:center;justify-content:center;margin-bottom:8px;">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React" class="tech-icon">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js" class="tech-icon">
+        </div>
+        <h3>React / Node (learning)</h3>
+        <p>Component UIs and lightweight server APIs for class projects.</p>
+      </div>
+    </div>
+
+    <h2 style="text-align:center; margin-top:2rem;">Strengths Snapshot</h2>
+    <p class="subtitle">I am good in frontend layout & styling, comfortable integrating simple backends (PHP + MySQL), and learning modern JS frameworks.</p>
+  </section>
+
+  <script>
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.2 });
+
+    document.querySelectorAll('.tech-card, .skill-card').forEach(card => {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(30px)';
+      observer.observe(card);
+    });
+  </script>
+
+  <footer>
+    © 2025 Karla Mariz Teraña. All Rights Reserved.
+  </footer>
+</body>
+</html>
